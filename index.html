@@ -2,7 +2,6 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>랜덤 양 만들기</title>
 <meta name="description" content="2027년 붉은 양의 해, 나만의 양을 뽑고 운세도 보세요."><meta property="og:type" content="website"><meta property="og:title" content="랜덤 양 만들기"><meta property="og:description" content="2027년 붉은 양의 해, 나만의 양을 뽑고 운세도 보세요."><meta property="og:url" content="https://ton-petstone.github.io/Random_Sheep_2027/"><meta property="og:image" content="https://ton-petstone.github.io/Random_Sheep_2027/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="랜덤으로 양 캐릭터를 만드는 뽑기 놀이 페이지. 룰렛이나 카드로 뽑거나 직접 골라 털색, 털 모양, 얼굴, 눈, 뿔, 모자, 소품, 배경, 새해 인사를 정한다. 깔끔한 레트로 판화와 옛날 외국 필사본 두 가지 그림체 중 하나를 첫 화면에서 고르고, 판화는 룰렛, 중세는 카드로 뽑는다. 행운의 색, 숫자, 장소와 총운, 건강운, 인연운, 일운, 재물운이 나오는 2027년 붉은 양의 해 운세를 보고, 완성한 양은 이미지로 저장하거나 공유하고 목장에 모은다. random sheep generator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Song+Myung&family=UnifrakturCook:wght@700&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
@@ -15,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 var(--fb);overf
 h1,h2,button,.t{font-family:var(--ft);font-weight:400}input{font-family:var(--fb)}
 button,input{font-size:16px;color:var(--ink);min-height:44px;border-radius:var(--rad);border:var(--bw) solid var(--line);background:var(--card);padding:6px 14px}
 button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:var(--rad);border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);font:16px var(--ft);text-decoration:none}
 button.go{background:var(--red);border-color:var(--line);color:#fff;font-size:19px;padding:8px 22px}
 :focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
 svg{display:block}
@@ -25,6 +25,7 @@ svg{display:block}
 #start[hidden]{display:none}
 #start header{grid-column:1/-1;background:#fdf6e6;color:#2e1a10;text-align:center;padding:14px 16px 12px;border-bottom:4px solid #2e1a10}
 #start h2{margin:0;font:400 clamp(28px,4.4vw,46px)/1.05 "Song Myung",serif}#start header p{margin:4px 0 0;font:16px "Song Myung",serif}
+#start header a{position:absolute;right:16px;top:50%;translate:0 -50%;display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid #2e1a10;border-radius:5px;background:#f3d677;color:#2e1a10;font:17px "Song Myung",serif;text-decoration:none}#start header{position:relative}#start header a:focus-visible{outline:3px solid #e07a1f}
 #start>button{position:relative;border:0;border-radius:0;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);min-height:300px}
 #start>button::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #fff;transition:box-shadow .2s}#start>button:hover::after,#start>button:focus-visible::after{box-shadow:inset 0 0 0 8px #fdf6e6}
 #start>button.pk{padding:70px 0}
@@ -39,12 +40,18 @@ svg{display:block}
 #pick2 em{background:#234a8c;color:#f6e7b8;box-shadow:0 0 0 3px #d9a32c,0 0 0 5px #2e1a10}
 #pick1 em{background:#cf3320;color:#fbf1dd;border-color:#143f5e;box-shadow:0 0 0 3px #fbf1dd,0 0 0 5px #143f5e}
 #vs{position:absolute;left:50%;top:56%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:#fdf6e6;border:4px solid #2e1a10;display:grid;place-items:center;font:28px "UnifrakturCook","Song Myung",serif;color:#a3261a;pointer-events:none}
-@media(max-width:700px){#start{grid-template:auto minmax(300px,1fr) minmax(300px,1fr)/minmax(0,1fr)}#start header{padding:10px}#start header p{margin:0}#start>button.pk{padding:46px 0;gap:8px}.pk i{height:44px;background-size:242px 44px}.pk>svg{height:46%}.pk .ti svg{width:44px}#start b{font-size:22px}#start .ti span{font-size:14px}#start .ti br{display:none}#vs{top:calc(50% + 34px);left:auto;right:14px;translate:0 -50%;width:58px;height:58px;font-size:22px}#start em{padding:7px 16px;font-size:16px}}
+@media(max-width:700px){#start{grid-template:auto minmax(300px,1fr) minmax(300px,1fr)/minmax(0,1fr)}#start header{padding:10px}#start header p{margin:0}#start header a{position:static;translate:none;margin-top:6px;min-height:40px;font-size:16px}#start{overflow:auto}#start>button.pk{padding:46px 0;gap:8px}.pk i{height:44px;background-size:242px 44px}.pk>svg{height:46%}.pk .ti svg{width:44px}#start b{font-size:22px}#start .ti span{font-size:14px}#start .ti br{display:none}#vs{top:calc(50% + 34px);left:auto;right:14px;translate:0 -50%;width:58px;height:58px;font-size:22px}#start em{padding:7px 16px;font-size:16px}}
 #shot{border:var(--bw) solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--ink);padding:18px;width:min(460px,calc(100vw - 24px));max-height:94vh}
 #shot::backdrop{background:#1b100acc}#shot h2{margin:0 0 10px;font-size:26px;line-height:1.1}#shot img{display:block;margin:0 auto 12px;max-width:100%;max-height:52vh;border:var(--bw) solid var(--line)}#shot p{margin:10px 0 0;min-height:24px}
 </style>
-<div id="start" hidden role="dialog" aria-label="그림체 고르기"><header><h2>랜덤 양 만들기</h2><p>어떤 그림으로 양을 만들까요?</p></header><button id="pick2" class="pk"></button><button id="pick1" class="pk"></button><div id="vs" aria-hidden="true">vs</div></div>
+<div id="start" hidden role="dialog" aria-label="그림체 고르기"><header><h2>랜덤 양 만들기</h2><p>어떤 그림으로 양을 만들까요?</p><a href="https://ton-petstone.github.io/Random_Tteokguk_2027/">랜덤 떡국 만들러 가기</a></header><button id="pick2" class="pk"></button><button id="pick1" class="pk"></button><div id="vs" aria-hidden="true">vs</div></div>
 <dialog id="shot"><h2>이미지 저장/복사</h2><img id="simg" alt="완성한 양 카드"><div class="row"><button id="sdown" class="go">이미지 저장</button><button id="sshare">공유하기</button><button id="scopy">이미지 복사</button><button id="slink">링크 복사</button><button id="sclose">닫기</button></div><p id="smsg" aria-live="polite"></p></dialog>
+<style>
+#play{border:var(--bw) solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--ink);padding:16px;width:min(760px,calc(100vw - 20px));max-height:96vh}#play::backdrop{background:#1b100acc}
+#pscene{border:var(--bw) solid var(--line);aspect-ratio:640/460;overflow:hidden;position:relative}#pscene::after{content:"";position:absolute;inset:0;background:var(--grain);pointer-events:none}#pscene svg{width:100%;height:100%}
+#pcap{font-size:clamp(21px,3.4vw,29px);line-height:1.25;margin:14px 0 4px;word-break:keep-all}#preact{margin:0 0 14px;word-break:keep-all}
+</style>
+<dialog id="play" aria-labelledby="pcap"><div id="pscene"></div><p id="pcap" class="t" aria-live="polite"></p><p id="preact"></p><div class="row"><button id="pact" class="go">다른 놀이 하기</button><button id="pwho">다른 친구 부르기</button><button id="pany">다른 양과 놀기</button><button id="pshot">이미지 저장/복사</button><button id="pclose">닫기</button></div></dialog>
 
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -85,6 +92,7 @@ body[data-look="2"] :is(#ctl,#farm){background-image:var(--grain)}
 #look{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#look span{margin-right:4px}#look button{flex:1 1 70px;padding:6px 8px}#look [aria-pressed=true]{background:var(--red);color:#fff}
 #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}#tabs button{padding:6px 2px;white-space:nowrap}
 #tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+@media(max-width:899px){#stage{height:var(--sh);--sh:clamp(226px,35svh,340px)}#stage h1{font-size:20px;padding:6px 10px 5px;left:28px!important;top:28px!important}#hi{padding:5px 12px 6px}#hi small{font-size:13px}#hi span{font-size:18px}#ctl{gap:12px;padding:12px 14px}#box{padding:10px}#msg{position:sticky;top:clamp(226px,35svh,340px);z-index:4;background:var(--card);width:calc(100% + 20px);padding:7px 10px;border-bottom:2px solid var(--line)}main #mach{min-height:0;padding:4px 0}#scene>svg{height:calc(100% - 12px)}}
 #msg{font-size:21px;word-break:keep-all;margin:0;text-align:center;min-height:32px}
 #mach{width:100%;min-height:310px;display:grid;place-items:center;overflow:hidden}
 .wheel{position:relative;width:min(320px,100%);aspect-ratio:1}.wheel::after{content:"";position:absolute;inset:7%;border-radius:50%;background:var(--grain);pointer-events:none}
@@ -134,16 +142,16 @@ body[data-look="2"] .deck{padding:8px 5px}body[data-look="2"] .deck button{heigh
 </div></section>
 <style>
 #farm{background-color:var(--fence);color:var(--fon);padding:32px max(16px,4vw) 48px}
-#home{display:block;margin:0 0 22px}#farm h2{font-size:32px;line-height:1.05;margin:0 0 6px}#farm p{margin:0 0 18px}
+#nav{margin:0 0 22px}#farm h2{font-size:32px;line-height:1.05;margin:0 0 6px}#farm p{margin:0 0 14px}#playall{margin:0 0 20px}
 body[data-look="1"]{--strip:var(--vine1)}body[data-look="2"]{--strip:var(--vine)}#farm::before{content:"";display:block;height:60px;margin:-20px 0 14px;background:var(--strip) center/330px 60px repeat-x}
-#flock{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#flock{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .pen{border-radius:var(--rad);border:var(--bw) solid var(--line);overflow:hidden;background:var(--card);color:var(--ink);display:grid}
 .pen>button:first-child{padding:0;border:0;border-radius:0;background:none}
 .pen svg{width:100%;height:130px}
-.pen div{display:flex;align-items:center;padding:2px 4px 2px 12px}.pen .t{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pen div button{border:0;color:inherit;background:none;padding:6px 10px;font-size:15px}
+.pen div{display:flex;align-items:center;padding:2px 4px 2px 12px}.pen .t{flex:1 1 60px;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pen div button{border:0;color:inherit;background:none;padding:6px 10px;font-size:15px;white-space:nowrap}
 </style>
-<section id="farm"><button id="home">첫 화면으로 돌아가기</button><h2>우리 목장</h2><p id="info"></p><div id="flock"></div></section>
+<section id="farm"><div class="row" id="nav"><button id="home">첫 화면으로 돌아가기</button><a class="btn" href="https://ton-petstone.github.io/Random_Tteokguk_2027/">랜덤 떡국 만들러 가기</a></div><h2>우리 목장</h2><p id="info"></p><button id="playall" class="go">양과 놀기</button><div id="flock"></div></section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.0" cy="4.0" r="2.3" fill="#f0503c"/></pattern><pattern id="dA2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3.0" cy="3.0" r="1.9" fill="#f0503c"/></pattern><pattern id="dB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.0" cy="4.0" r="2.3" fill="#1f5f8a"/></pattern><pattern id="dY" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.0" cy="4.0" r="3" fill="#ffc53a"/></pattern><pattern id="dG" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.0" cy="4.0" r="2.6" fill="#2f8f6a"/></pattern><pattern id="dK" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3.5" cy="3.5" r="2.1" fill="#143f5e"/></pattern><pattern id="dP" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3.5" cy="3.5" r="1.3" fill="#fbf1dd"/></pattern><pattern id="rstr" width="140" height="10" patternUnits="userSpaceOnUse" patternTransform="translate(102 0) rotate(14)"><rect width="28" height="10" fill="#f0503c"/><rect x="28" width="28" height="10" fill="#f7a99a"/><rect x="56" width="28" height="10" fill="#ffc53a"/><rect x="84" width="28" height="10" fill="#7cc0a0"/><rect x="112" width="28" height="10" fill="#7fb3cc"/></pattern><pattern id="g1" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#c9992e"/><rect width="22" height="22" fill="#e0b84e"/><rect x="22" y="22" width="22" height="22" fill="#e0b84e"/><path d="M0 0H44M0 22H44M0 0V44M22 0V44" stroke="#8a5a14" stroke-width="2.2"/><circle cx="11" cy="11" r="2.8" fill="#8a5a14"/><circle cx="33" cy="33" r="2.8" fill="#8a5a14"/><circle cx="33" cy="11" r="2.8" fill="#f2e3bd"/><circle cx="11" cy="33" r="2.8" fill="#f2e3bd"/></pattern><pattern id="g2" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#234a8c"/><rect width="22" height="22" fill="#1b3a70"/><rect x="22" y="22" width="22" height="22" fill="#1b3a70"/><path d="M0 0H44M0 22H44M0 0V44M22 0V44" stroke="#d9a32c" stroke-width="2.2"/><circle cx="11" cy="11" r="2.8" fill="#d9a32c"/><circle cx="33" cy="33" r="2.8" fill="#d9a32c"/><circle cx="33" cy="11" r="2.8" fill="#f2e3bd"/><circle cx="11" cy="33" r="2.8" fill="#f2e3bd"/></pattern><pattern id="g3" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#9c2c1b"/><rect width="22" height="22" fill="#b5341f"/><rect x="22" y="22" width="22" height="22" fill="#b5341f"/><path d="M0 0H44M0 22H44M0 0V44M22 0V44" stroke="#e0b84e" stroke-width="2.2"/><circle cx="11" cy="11" r="2.8" fill="#e0b84e"/><circle cx="33" cy="33" r="2.8" fill="#e0b84e"/><circle cx="33" cy="11" r="2.8" fill="#f2e3bd"/><circle cx="11" cy="33" r="2.8" fill="#f2e3bd"/></pattern><pattern id="g4" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#9fb4c8"/><rect width="22" height="22" fill="#b9cad8"/><rect x="22" y="22" width="22" height="22" fill="#b9cad8"/><path d="M0 0H44M0 22H44M0 0V44M22 0V44" stroke="#f4e6c4" stroke-width="2.2"/><circle cx="11" cy="11" r="2.8" fill="#f4e6c4"/><circle cx="33" cy="33" r="2.8" fill="#f4e6c4"/><circle cx="33" cy="11" r="2.8" fill="#f2e3bd"/><circle cx="11" cy="33" r="2.8" fill="#f2e3bd"/></pattern>
 <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f3d677"/><stop offset=".45" stop-color="#d9a32c"/><stop offset=".6" stop-color="#f0cf6a"/><stop offset="1" stop-color="#b57f1c"/></linearGradient>
 <linearGradient id="mrain" x2="1" y2=".3"><stop stop-color="#cf6a58"/><stop offset=".28" stop-color="#e3b85a"/><stop offset=".52" stop-color="#8fb078"/><stop offset=".76" stop-color="#7f9fc0"/><stop offset="1" stop-color="#a582a8"/></linearGradient>
@@ -245,12 +253,14 @@ const RW=[[PAP,'',B],[PAP,'dY',B],[PAP,'dA',B],[PAP,'dB',B],[PAP,'dG',B],[B,'',P
 function dotEyes(t,k){const y=165,two=f=>f(102)+f(138),st=x=>pa(`M${x} ${y-14}Q${x+2.5} ${y-2.5} ${x+14} ${y}Q${x+2.5} ${y+2.5} ${x} ${y+14}Q${x-2.5} ${y+2.5} ${x-14} ${y}Q${x-2.5} ${y-2.5} ${x} ${y-14}Z`,k===PAP?Y:k);
  return[()=>two(x=>el(x,y,6,6,k)),()=>two(x=>ln(`M${x-9} ${y-1}q9 10 18 0`,k,4.5)),()=>el(102,y,6,6,k)+ln(`M146 ${y-8}l-15 8l15 8`,k,4.5),()=>two(st),()=>two(x=>heart(x,y,8.5,k===PAP?PK:A)),
  ()=>two(x=>ln(`M${x} ${y}q4 -4 5 1q0 7 -7 5q-8 -3 -5 -10q5 -7 13 -3`,k,3.4)),()=>two(x=>ln(`M${x-9} ${y+4}q9 -13 18 0`,k,4.5)),()=>el(97,y-6,5,5,k)+el(143,y+5,7,7,k),()=>two(x=>el(x,y+4,5,5,k)+ln(`M${x-9} ${y-5}h18`,k,4.5))][t]()}
+// 판화의 모자·뿔·소품 테두리: 바깥은 종이색, 안쪽은 파랑
+const edge=s=>{if(!s)return'';const lay=(c,w)=>`<g stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${s.replace(/fill="(#|url)[^"]*"/g,`fill="${c}"`).replace(/stroke="#[^"]*"/g,`stroke="${c}"`).replace(/stroke-width="([\d.]+)"/g,(_,n)=>`stroke-width="${+n+w}"`)}</g>`;return lay(PAP,13)+lay(B,6)+s};
 function riso(s){
  const g=k=>s[k]??0,[base,dot,line]=RW[g('wool')],t=g('shape'),d=woolPath(t),F=[B,'#fcd3b8',PAP,M2,'#b4c6cc',PAP][g('face')],dark=[0,3].includes(g('face')),k=dark?PAP:B,leg=dark?F:B,id='r'+(++uid),pr=s.prop;
- const P=x=>x.includes(pr)?tone(prop(pr)(g('wool')===8),RPAL):'',lg=x=>pa(`M${x} 200H${x+20}L${x+17} 306H${x+3}Z`,leg);
+ const P=x=>x.includes(pr)?edge(tone(prop(pr)(g('wool')===8),RPAL)):'',lg=x=>pa(`M${x} 200H${x+20}L${x+17} 306H${x+3}Z`,leg,`stroke="${PAP}" stroke-width="5" paint-order="stroke"`);
  const wool=(q,sh=1)=>`<g transform="translate(-4 -3)">${pa(q,PAP,`stroke="${PAP}" stroke-width="7"`)}</g>`+pa(q,base,base===PAP?`stroke="${B}" stroke-width="3.5"`:'')+(dot?pa(q,`url(#${dot})`):'')+(sh?`<clipPath id="${id}"><path d="${q}"/></clipPath><g clip-path="url(#${id})"><path d="${q}M0 0H400V400H0Z" fill-rule="evenodd" fill="url(#${base===B||base===M2?'dP':'dK'})" transform="translate(-14 -22)"/></g>`:'');
- const horn=g('horn'),hs=tone(horns(horn),RPAL),hat=tone(hats(g('hat')),RPAL);
- return P(BACK)+lg(172)+lg(268)+lg(144)+lg(290)+el([338,338,338,320,338,334][t],t===5?150:176,20,16,base===PAP?B:base)
+ const horn=g('horn'),hs=edge(tone(horns(horn),RPAL)),hat=edge(tone(hats(g('hat')),RPAL));
+ return P(BACK)+lg(172)+lg(268)+lg(144)+lg(290)+el([338,338,338,320,338,334][t],t===5?150:176,20,16,base===PAP?B:base,`stroke="${PAP}" stroke-width="5" paint-order="stroke"`)
  +wool(d)+(t===3?ln('M214 160l5 8M246 150l5 8M280 176l5 8M226 208l5 8M266 214l5 8',line,4):t===2?ln('M200 158l9 -13l9 13M250 142l9 -13l9 13M212 208l9 -13l9 13M262 190l9 -13l9 13M284 226l8 -12l8 12',line,4.5):ln('M198 156q13 -20 26 0M250 140q13 -20 26 0M210 206q13 -20 26 0M262 190q13 -20 26 0M284 226q10 -15 20 0',line,4.5))
  +P(MID)+[1,-1].map(m=>`<g transform="translate(120 0) scale(${m} 1)">${pa('M40 146C68 134 84 150 80 164C68 174 48 170 36 160Z',F,`stroke="${PAP}" stroke-width="4" paint-order="stroke"`)}${ln('M52 156q11 -4 20 2',dark?PK:A,3)}</g>`).join('')
  +pa('M78 150C78 116 162 116 162 150C162 190 148 222 120 222C92 222 78 190 78 150Z',F,`stroke="${PAP}" stroke-width="5" paint-order="stroke"`)+pa('M162 150C162 190 148 222 120 222C108 222 99 216 93 207C124 208 146 180 150 128C158 132 162 140 162 150Z',`url(#${dark?'dP':'dA2'})`,dark?'':'opacity=".75"')
@@ -464,7 +474,7 @@ function mach(){
  clearTimeout(timer);const p=PARTS[S.cur],say=p.k==='say';
  // 인사말은 많아서 한 판에 8개씩 무작위로 올림
  order=mix(elig(p));if(say&&S.mode<3)order=order.slice(0,8);list=[...order].sort((x,y)=>x-y);const n=list.length,a=360/n;
- $('msg').textContent=[`룰렛을 돌려 ${obj(p.n)} 정해요`,'',`카드를 한 장 골라 ${obj(p.n)} 정해요`,`마음에 드는 ${obj(p.n)} 직접 골라요`][S.mode];
+ $('msg').textContent=`${S.cur+1}/${PARTS.length} `+[`룰렛을 돌려 ${obj(p.n)} 정해요`,'',`카드로 ${obj(p.n)} 뽑아요`,`${obj(p.n)} 직접 골라요`][S.mode];
  if(S.mode===0)$('mach').innerHTML=`<div class="wheel">${wheel(p,list)}<button class="go" data-spin>돌리기</button></div>`;
  else if(S.mode===3&&say)$('mach').innerHTML=`<div class="says">${list.map(v=>`<button data-man="${v}" aria-pressed="${S.p.say===v}">${SAY[v]}</button>`).join('')}</div>`;
  else if(S.mode===3)$('mach').innerHTML=`<div class="deck" style="grid-template-columns:repeat(${n>8?5:n>6?4:3},minmax(0,${S.look===2?96:78}px))">${p.o.map((o,v)=>`<button class="man" data-man="${v}" aria-pressed="${S.p[p.k]===v}">${S.look===2?cface(p,v):(p.k==='bg'?full({...S.p,bg:v}):mini({...S.p,[p.k]:v}))+o}</button>`).join('')}</div>`;
@@ -483,7 +493,9 @@ $('mach').onclick=e=>{const b=e.target.closest('button');if(!b||busy||b.disabled
   b.classList.add('up');b.innerHTML=cface(p,v);setTimeout(()=>settle(v),calm?50:650)}};
 $('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
  if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}
- S.cur=+b.dataset.i;keep();slots();mach();$('slots').querySelector(`[data-i="${S.cur}"]`).focus()};
+ S.cur=+b.dataset.i;keep();slots();mach();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});toBox()};
+// 좁은 화면에서 부위를 누르면 뽑는 곳이 그림 바로 아래에 오게 함
+function toBox(){if(innerWidth<900)scrollTo({top:$('box').getBoundingClientRect().top+scrollY-$('stage').offsetHeight-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 [0,2,3].forEach(i=>$('t'+i).onclick=()=>{S.mode=i;keep();slots();mach()});
 $('all').onclick=()=>{clearTimeout(timer);
  const free=PARTS.filter(p=>!S.lock[p.k]);if(!free.length){$('msg').textContent='모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요';return}
@@ -496,9 +508,10 @@ $('rname').onclick=()=>{S.name=$('name').value=NAMES[rnd(NAMES.length)];keep();f
 function flock(){
  const c=CORE.reduce((a,p)=>a*p.o.length,1).toLocaleString('ko-KR');
  $('info').textContent=S.flock.length?`양 ${S.flock.length}마리가 살고 있어요. 양을 누르면 다시 불러와요. 이 브라우저에만 저장돼요.`:`아직 비어 있어요. 나올 수 있는 양은 ${c}가지예요. 마음에 드는 양을 목장에 보내 보세요.`;
- $('flock').innerHTML=S.flock.map((f,i)=>`<div class="pen"><button data-load="${i}" aria-label="${esc(f.n)} 불러오기">${full(f.p)}</button><div><span class="t">${esc(f.n)}</span><button data-del="${i}" aria-label="${esc(f.n)} 내보내기">내보내기</button></div></div>`).join('')}
+ $('flock').innerHTML=S.flock.map((f,i)=>`<div class="pen"><button data-load="${i}" aria-label="${esc(f.n)} 불러오기">${full(f.p)}</button><div><span class="t">${esc(f.n)}</span><button data-play="${i}" aria-label="${esc(f.n)}, 놀기">놀기</button><button data-del="${i}" aria-label="${esc(f.n)} 내보내기">내보내기</button></div></div>`).join('')}
 $('save').onclick=()=>{const n=S.name.trim()||NAMES[rnd(NAMES.length)];S.flock.unshift({n,p:{...S.p}});S.name=$('name').value='';clearTimeout(timer);keep();fortune();flock();$('msg').textContent=`${n}, 목장에 도착!`};
 $('flock').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
+ if(b.dataset.play){openPlay(+b.dataset.play);return}
  if(b.dataset.del){S.flock.splice(+b.dataset.del,1);keep();flock();return}
  const f=S.flock[+b.dataset.load];push();S.p={...f.p};S.name=$('name').value=f.n;keep();draw(1);slots();mach();scrollTo({top:0})};
 // ───────── 첫 화면 ─────────
@@ -556,19 +569,114 @@ async function makeCard(){
   y+=138;['wool','eye','bg'].forEach((k,i)=>{const g=16,bw=(w-2*g)/3,X=L+i*(bw+g);box(X,y,bw,92,C.box);T(LUCK[k].n,X+18,y+34,22,fb,C.ink);T(String(lval(k)),X+18,y+75,34,ft,C.ink,'left',bw-36)});
   y+=142;['shape','prop','face','horn','hat'].forEach((k,i)=>{const[n,s]=LUCK[k].v[S.p[k]],Y=y+i*48;T(LUCK[k].n,L,Y,31,ft,C.ink);T('★'.repeat(n),L+104,Y,27,'"Noto Sans KR",sans-serif',C.red);T(s,L+256,Y,27,fb,C.ink,'left',w-256)})}
  return new Promise(ok=>c.toBlob(ok,'image/png'))}
-const say=t=>$('smsg').textContent=t,fname=()=>`${(S.name.trim()||'랜덤 양').replace(/[^\p{L}\p{N} _-]/gu,'')||'랜덤 양'} ${LOOKS[S.look]}.png`;
-async function openShot(e){const b=e.currentTarget;if(busy)return;b.disabled=true;
- try{shot=await makeCard();const u=URL.createObjectURL(shot),o=$('simg').src;$('simg').src=u;if(o.startsWith('blob:'))URL.revokeObjectURL(o);
-  const f=new File([shot],fname(),{type:'image/png'});let can=false;try{can=!inClaude&&!!navigator.canShare?.({files:[f]})}catch{}
-  $('sshare').hidden=!can;$('slink').hidden=inClaude||!/^https?:/.test(location.protocol);$('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);$('sdown').hidden=inClaude&&!dl;
-  say(inClaude&&!dl?'그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.':'');$('shot').showModal()}
- catch(err){console.error(err);$('msg').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요'}
- b.disabled=false}
+const say=t=>$('smsg').textContent=t,fname=()=>shotName||`${(S.name.trim()||'랜덤 양').replace(/[^\p{L}\p{N} _-]/gu,'')||'랜덤 양'} ${LOOKS[S.look]}.png`;
+function presentShot(m,name,play){shot=m;shotName=name;const o=$('simg').src;$('simg').src=URL.createObjectURL(m);if(o.startsWith('blob:'))URL.revokeObjectURL(o);
+ let can=false;try{can=!inClaude&&!!navigator.canShare?.({files:[new File([m],fname(),{type:'image/png'})]})}catch{}
+ $('sshare').hidden=!can;$('slink').hidden=play||inClaude||!/^https?:/.test(location.protocol);$('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);$('sdown').hidden=inClaude&&!dl;
+ say(inClaude&&!dl?'그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.':'');$('shot').showModal()}
+async function openShot(e){const b=e.currentTarget;if(busy)return;b.disabled=true;try{presentShot(await makeCard(),'')}catch(err){console.error(err);$('msg').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요'}b.disabled=false}
 $('shoot').onclick=$('shoot2').onclick=openShot;$('sclose').onclick=()=>$('shot').close();
 $('sdown').onclick=async()=>{try{if(dl)await dl.save({filename:fname(),data:shot});else{const a=document.createElement('a');a.href=$('simg').src;a.download=fname();document.body.append(a);a.click();a.remove()}say('이미지를 저장했어요.')}catch{say('저장하지 않았어요.')}};
-$('sshare').onclick=async()=>{try{await navigator.share({files:[new File([shot],fname(),{type:'image/png'})],title:'랜덤 양 만들기',text:`${$('hello').textContent} ${toLink()}`});say('공유했어요.')}catch(e){if(e.name!=='AbortError')say('공유하지 못했어요. 이미지를 저장해서 보내 주세요.')}};
+$('sshare').onclick=async()=>{try{await navigator.share({files:[new File([shot],fname(),{type:'image/png'})],title:'랜덤 양 만들기',text:`${shotName?PL.cap:$('hello').textContent} ${shotName?location.href.split('#')[0]:toLink()}`});say('공유했어요.')}catch(e){if(e.name!=='AbortError')say('공유하지 못했어요. 이미지를 저장해서 보내 주세요.')}};
 $('scopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);say('이미지를 복사했어요. 메신저에 붙여 넣으세요.')}catch{say('복사하지 못했어요. 이미지 저장을 써 주세요.')}};
 $('slink').onclick=async()=>{try{await navigator.clipboard.writeText(toLink());say('링크를 복사했어요. 열면 이 양이 그대로 보여요.')}catch{say('링크를 복사하지 못했어요.')}};
+
+// ───────── 양과 놀기 ─────────
+const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?a:b)};
+const FR={1:['막대인간','목도리 막대인간','밀짚모자 막대인간','꽃 단 막대인간','왕관 막대인간','요리사 막대인간','안경 막대인간','망토 막대인간'],2:['왕','기사','광대','음유시인','농부','공주','수도사','점성술사','시녀','여기사','마녀']};
+// eye: 놀 때 양의 표정 (없으면 원래 표정)
+const ACT=[
+ {k:'pet',t:(p,s)=>`${jo(p,'이','가')} ${s}의 머리를 쓰다듬어요.`,r:'기분이 좋은지 눈웃음을 지어요.',eye:6},
+ {k:'feed',t:(p,s)=>`${jo(p,'이','가')} ${s}에게 풀을 먹여 줘요.`,r:'오물오물, 한 다발을 금세 비웠어요.'},
+ {k:'music',t:(p,s)=>`${jo(p,'이','가')} ${s} 앞에서 연주를 해요.`,r:'음정은 조금 틀렸지만 끝까지 들어 줬어요.',eye:1},
+ {k:'dance',t:(p,s)=>`${jo(p,'과','와')} ${jo(s,'이','가')} 신나게 춤을 춰요.`,r:'박자는 양이 더 잘 맞춰요.',eye:6},
+ {k:'ball',t:(p,s)=>`${jo(p,'과','와')} ${jo(s,'이','가')} 공놀이를 해요.`,r:'머리로 받아치는 솜씨가 보통이 아니에요.'},
+ {k:'ride',t:(p,s)=>`${jo(p,'이','가')} ${s} 등에 올라탔어요.`,r:'출발! 그런데 양이 움직일 생각을 안 해요.',eye:8},
+ {k:'nap',t:(p,s)=>`${jo(p,'이','가')} ${s} 옆에서 낮잠을 자요.`,r:'둘 다 코까지 골아요.',eye:1},
+ {k:'chase',t:(p,s)=>`${jo(p,'이','가')} ${s}에게 쫓기고 있어요!`,r:'풀을 몰래 숨긴 걸 들켰대요.'},
+ {k:'gift',t:(p,s)=>`${jo(p,'이','가')} ${s}에게 꽃을 건네요.`,r:'부끄러운 듯 받자마자 먹어 버렸어요.',eye:4},
+ {k:'paint',t:(p,s)=>`${jo(p,'이','가')} ${s}의 초상화를 그려요.`,r:'모델이 가만히 있어 줘서 똑같이 나왔어요.'}];
+// 관절 사이를 살짝 굽혀 잇는 팔다리
+const limb=(a,b,k)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return`M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${(mx-dy/l*k).toFixed(1)} ${(my+dx/l*k).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
+// 자세: 엉덩이 h, 목 n, 머리 d, 손 a·b, 발 f·g, 굽힘 k
+function pose(k,q){const g=q.g-(k==='nap'?12:0),X=['pet','feed','gift'].includes(k)?300:256;return{
+ pet:{h:[X+14,g-92],n:[X+26,g-168],d:[X+30,g-202],a:[q.cx-24,q.cy+6],b:[X-14,g-104],f:[X,g],g:[X+40,g],k:[14,12,-4,-6]},
+ feed:{h:[X-4,g-90],n:[X+10,g-164],d:[X+16,g-197],a:[q.mx-34,q.my+8],b:[X-34,g-108],f:[X-20,g],g:[X+20,g],k:[16,12,-4,-6]},
+ music:{h:[X-26,g-92],n:[X-26,g-170],d:[X-24,g-204],a:[X+44,g-150],b:[X-10,g-112],f:[X-46,g],g:[X-4,g],k:[22,26,5,-5]},
+ dance:{h:[X-20,g-98],n:[X-28,g-174],d:[X-32,g-208],a:[X+40,g-240],b:[X-94,g-236],f:[X-40,g],g:[X+38,g-44],k:[20,-20,6,-22]},
+ ball:{h:[X-24,g-92],n:[X-32,g-168],d:[X-34,g-202],a:[X+28,g-232],b:[X+2,g-244],f:[X-50,g],g:[X+8,g],k:[18,14,8,-8]},
+ ride:{h:[q.bx,q.by+2],n:[q.bx-4,q.by-76],d:[q.bx-4,q.by-110],a:[q.bx-66,q.by-26],b:[q.bx+62,q.by-126],f:[q.bx-50,q.by+62],g:[q.bx-36,q.by+68],k:[-14,14,34,30]},
+ nap:{h:[X-20,g-20],n:[X+58,g-34],d:[X+92,g-48],a:[X+16,g-10],b:[X+66,g-6],f:[X-118,g-10],g:[X-108,g-4],k:[-16,8,16,8]},
+ chase:{h:[X-34,g-96],n:[X-56,g-168],d:[X-66,g-200],a:[X-116,g-196],b:[X+8,g-190],f:[X-108,g-26],g:[X+22,g-22],k:[-16,22,-20,-26]},
+ gift:{h:[X-14,g-60],n:[X+2,g-134],d:[X+8,g-168],a:[q.mx-44,q.my-10],b:[X-28,g-84],f:[X-58,g-4],g:[X+22,g],k:[14,14,-26,-30]},
+ paint:{h:[X+20,g-92],n:[X+16,g-170],d:[X+14,g-204],a:[X-42,g-146],b:[X+50,g-128],f:[X+2,g],g:[X+42,g],k:[-16,-24,-4,-6]}}[k]}
+// 판화: 막대인간
+function stick(i,o){
+ const ink='#143f5e',w=9,ds=[limb(o.n,o.b,o.k[1]),limb(o.h,o.f,o.k[2]),limb(o.h,o.g,o.k[3]),limb(o.n,o.h,0),limb(o.n,o.a,o.k[0])],[x,y]=o.d,r=27;
+ const T=t=>`<g transform="translate(${x} ${y-2}) scale(.66) translate(-120 -152)">${edge(tone(hats(t),RPAL))}</g>`;
+ return(i===7?pa(`M${o.n[0]-8} ${o.n[1]+4}Q${o.n[0]-62} ${o.n[1]+40} ${o.h[0]-66} ${o.h[1]+26}Q${o.h[0]-30} ${o.h[1]+8} ${o.h[0]-6} ${o.h[1]+22}L${o.n[0]+10} ${o.n[1]+4}Z`,A,`stroke="${PAP}" stroke-width="4" paint-order="stroke"`):'')
+ +ln(ds.join(''),PAP,w+8)+el(x,y,r+4,r+4,PAP)+ln(ds.join(''),ink,w)+el(x,y,r,r,PAP,`stroke="${ink}" stroke-width="7"`)
+ +(o.z?ln(`M${x-13} ${y-3}q5 5 10 0M${x+4} ${y-3}q5 5 10 0`,ink,3.5):el(x-7,y-4,3.4,3.4,ink)+el(x+9,y-4,3.4,3.4,ink))+(o.sc?el(x+1,y+11,5,6.5,ink):ln(`M${x-8} ${y+8}q9 9 18 0`,ink,3.6))+el(x-15,y+6,4,4,A)+el(x+17,y+6,4,4,A)
+ +(i===1?ln(`M${o.n[0]-12} ${o.n[1]+1}L${o.n[0]+12} ${o.n[1]+3}`,A,15)+ln(`M${o.n[0]-8} ${o.n[1]+6}q-14 14 -10 36`,A,11):i===2?T(1):i===3?T(4):i===4?T(3):i===5?T(6):i===6?el(x-8,y-4,9,9,'none',`stroke="${A}" stroke-width="4"`)+el(x+11,y-4,9,9,'none',`stroke="${A}" stroke-width="4"`)+ln(`M${x+1} ${y-4}h1`,A,4):'')+(o.mid?o.mid+ln(ds[4],PAP,w+6)+ln(ds[4],ink,w)+ln(ds[0],ink,w):'')}
+// 중세: 옷을 입힌 인물
+const FOLK=[['#b5341f','#6e1b10',1,'#8a5a3a',3],['#c3cbd0','#59656c',0,'#6b4226',2],['#b5341f','#6e1b10',0,'#8a5a3a',6],['#234a8c','#0f2450',0,'#6b4226',1],['#8a5a3a','#4c2c18',0,'#3a2214',7],['#dc9a94','#9c4c52',1,'#d9a32c',9],['#6b4a32','#3a2214',1,'#6b4226',0],['#3a4f8c','#141f4a',1,'#e9e2d0',5],['#5e8a4a','#33552a',1,'#6b4226',0],['#c3cbd0','#59656c',0,'#c98f35',0],['#4b2e5c','#24142f',1,'#8c8478',0]];
+function folk(i,o){
+ const[c,sh,gown,hair,hat]=FOLK[i],[x,y]=o.d,SK='#f0d3ae',dx=o.h[0]-o.n[0],dy=o.h[1]-o.n[1],l=Math.hypot(dx,dy),px=-dy/l,py=dx/l;
+ const mf=[(o.f[0]+o.g[0])/2,(o.f[1]+o.g[1])/2],t=gown?(o.ride?.55:.9):.42,hm=[o.h[0]+(mf[0]-o.h[0])*t,o.h[1]+(mf[1]-o.h[1])*t],ux=hm[0]-o.h[0],uy=hm[1]-o.h[1],ul=Math.hypot(ux,uy)||1,qx=-uy/ul,qy=ux/ul,hw=gown?44:32,pt=(p,a,b,m)=>`${(p[0]+a*m).toFixed(1)} ${(p[1]+b*m).toFixed(1)}`;
+ const body=`M${pt(o.n,px,py,17)}Q${pt(o.h,px,py,15)} ${pt(hm,qx,qy,hw)}Q${pt([hm[0]+ux/ul*9,hm[1]+uy/ul*9],0,0,0)} ${pt(hm,qx,qy,-hw)}Q${pt(o.h,px,py,-15)} ${pt(o.n,px,py,-17)}Q${pt([o.n[0]-dx/l*7,o.n[1]-dy/l*7],0,0,0)} ${pt(o.n,px,py,17)}Z`;
+ const arm=(h,k,col)=>ln(limb([o.n[0]+dx/l*8,o.n[1]+dy/l*8],h,k),INK,20)+ln(limb([o.n[0]+dx/l*8,o.n[1]+dy/l*8],h,k),col,14.5)+me(h[0],h[1],8.5,8.5,SK,2.4);
+ const leg=(f,k,col)=>ln(limb(o.h,f,k),INK,18)+ln(limb(o.h,f,k),col,12.5)+mp(`M${f[0]-9} ${f[1]+3}Q${f[0]-8} ${f[1]-11} ${f[0]+4} ${f[1]-10}L${f[0]+22} ${f[1]-2}Q${f[0]+25} ${f[1]+3} ${f[0]+18} ${f[1]+4}Z`,i===2?'#d9a32c':'#4c2c18',2.4);
+ const hose=i===2?['#234a8c','#5e8a4a']:i===1||i===9?['#c3cbd0','#aab4ba']:i===3?['#b5341f','#b5341f']:['#c9ac80','#c9ac80'],id='fb'+(++uid),mid=[(o.n[0]+hm[0])/2,(o.n[1]+hm[1])/2];
+ const face=`<g transform="translate(${x} ${y}) rotate(${o.t||0})">`+(i===5||i===9||i===10?mp('M-26 -6C-34 30 -30 52 -36 70C-20 76 -12 60 -14 34ZM26 -6C34 30 30 52 36 70C20 76 12 60 14 34Z',hair,2.4):mp('M-27 4C-32 -34 32 -34 27 4C28 14 22 20 18 18V-6H-18V18C-22 20 -28 14 -27 4Z',hair,2.4))
+  +mp('M-21 -8C-20 -30 20 -30 21 -8C22 12 12 29 0 29C-12 29 -22 12 -21 -8Z',SK,2.6)+(i===6?mp('M-22 -10Q-20 -24 -8 -21Q0 -26 8 -21Q20 -24 22 -10Q0 -20 -22 -10Z',hair,2.2):'')
+  +(i===0||i===7?mp('M-19 6C-20 26 -12 44 0 50C12 44 20 26 19 6Q10 14 0 12Q-10 14 -19 6Z',i===7?'#f2ecdc':hair,2.4)+mp('M-6 26q2 10 0 17M6 26q-2 10 0 17','none',1.3):'')
+  +(o.z?mp('M-14 -3q5 4 10 0M5 -3q5 4 10 0','none',2.2):[-9,10].map(a=>mp(`M${a-7} -3Q${a} -10 ${a+7} -3Q${a} 2 ${a-7} -3Z`,'#fffaf0',1.6)+el(a+1.5,-3.6,2.5,2.5,INK)).join(''))
+  +mp('M-15 -11q6 -4 11 -1M5 -12q6 -3 11 1M1 -4l-3 11h5','none',1.7)+(o.sc?me(0,17,4.5,6,'#5a1e18',1.6):mp('M-6 15Q0 19 7 14','none',2.4,'#a33a2c'))+el(-13,8,4,3,'#d97860','opacity=".5"')+el(14,8,4,3,'#d97860','opacity=".5"')
+  +([5,8,9,10].includes(i)&&!o.z?mp('M-17 -4l-4 -3M-15 -7l-3 -4M18 -4l4 -3M16 -7l3 -4','none',1.6):'')+(i===8?mp('M-27 -8C-34 -40 34 -40 27 -8C20 -17 -20 -17 -27 -8Z','#fbf5e4',2.6)+mp('M-27 -9q4 7 9 0q4 6 9 -1q4 6 9 0q4 6 9 1q4 6 9 -1q5 7 9 1','none',2.2)+me(0,-31,7,5,'#fbf5e4',2.2):i===9?mp('M-22 -13Q0 -21 22 -13','none',7)+mp('M-22 -13Q0 -21 22 -13','none',4,'#d9a32c')+me(0,-18,4.5,5,'#234a8c',1.8):i===10?mp('M1 2l9 8l-7 2','none',2.2)+mp('M-20 -14C-12 -40 -6 -62 14 -84C22 -90 34 -84 36 -76C26 -78 20 -74 20 -68C22 -48 22 -30 24 -14Z','#2b2130',2.8)+mp('M-21 -17Q2 -9 25 -17L25 -10Q2 -2 -21 -10Z','#5e8a4a',2)+mp('M-42 -11C-34 -20 38 -20 46 -11C38 -2 -34 -2 -42 -11Z','#2b2130',2.8)+me(2,-13,5,4.5,'#d9a32c',1.8):'')
+  +(hat?`<g transform="scale(${hat===2?.68:.6}) translate(-150 ${hat===2?-176:-190})">${medHat(hat)}</g>`:'')+'</g>';
+ return arm(o.b,o.k[1],i===2?'#234a8c':c)+leg(o.f,o.k[2],hose[0])+leg(o.g,o.k[3],hose[1])
+ +`<clipPath id="${id}"><path d="${body}"/></clipPath>`+mp(body,c,3)+`<g clip-path="url(#${id})">${i===2?`<path d="M${o.n[0]} ${o.n[1]-20}L${hm[0]} ${hm[1]+30}L${hm[0]+90} ${hm[1]+30}L${o.n[0]+90} ${o.n[1]-20}Z" fill="#5e8a4a"/>`:''}${mp(`M${pt(o.h,px,py,-5)}L${pt(hm,qx,qy,-hw*.45)}M${pt(o.h,px,py,5)}L${pt(hm,qx,qy,hw*.4)}M${pt(o.h,px,py,0)}L${hm[0]} ${hm[1]}`,'none',1.6,sh)}${i===0?mp(`M${pt(hm,qx,qy,hw)}L${pt(hm,qx,qy,-hw)}`,'none',15,'#f6ecd2')+mp(`M${pt(hm,qx,qy,hw*.6)}l2 5M${hm[0]} ${hm[1]-2}l2 5M${pt(hm,qx,qy,-hw*.6)}l2 5`,'none',4):i===7?mst(mid[0]-6,mid[1]+18,6)+mst(mid[0]+10,mid[1]+38,5)+mst(mid[0]+2,mid[1]-14,5):i===1||i===9?hatch(o.n[0]-18,o.n[1]+12,7,0,9,38,3,'#59656c'):i===5||i===10?mp(`M${pt(hm,qx,qy,hw)}L${pt(hm,qx,qy,-hw)}`,'none',9,i===5?'#d9a32c':'#5e8a4a'):i===8?mp(`M${pt(o.n,px,py,7)}L${pt(o.h,px,py,9)}L${pt(hm,qx,qy,hw*.62)}L${pt(hm,qx,qy,-hw*.62)}L${pt(o.h,px,py,-9)}L${pt(o.n,px,py,-7)}Z`,'#f6ecd2',2.2)+mp(`M${pt(o.h,px,py,3)}L${pt(hm,qx,qy,hw*.2)}M${pt(o.h,px,py,-3)}L${pt(hm,qx,qy,-hw*.25)}`,'none',1.4,'#b9a67c'):''}${i===9?mp(`M${pt(o.n,px,py,17)}L${pt(o.h,px,py,-15)}`,'none',11)+mp(`M${pt(o.n,px,py,17)}L${pt(o.h,px,py,-15)}`,'none',7,'#b5341f'):''}</g>`+mp(body,'none',3)
+ +mp(`M${pt([o.h[0]-dx*.12,o.h[1]-dy*.12],px,py,15)}L${pt([o.h[0]-dx*.12,o.h[1]-dy*.12],px,py,-15)}`,'none',5.5,i===6?'#e3cfa0':'#d9a32c')
+ +(i===2?[-14,-5,5,14].map(a=>mp(`M${o.n[0]+a-5} ${o.n[1]-4}l5 17l5 -17Z`,a%2?'#d9a32c':'#234a8c',1.8)).join(''):'')+face+(i===9?me(o.n[0]-13,o.n[1]+7,10,8,'#dfe5e8',2.4)+me(o.n[0]+13,o.n[1]+7,10,8,'#dfe5e8',2.4):'')+(o.mid||'')+arm(o.a,o.k[0],i===2?'#5e8a4a':c)}
+const note=(x,y,c)=>S.look===1?ln(`M${x} ${y}v-30l16 -5v28`,c,5)+el(x-6,y,8,6,c)+el(x+10,y-6,8,6,c):mp(`M${x} ${y}v-30l16 -5v28`,'none',4)+me(x-6,y,7,5.5,c,2)+me(x+10,y-6,7,5.5,c,2);
+const tuftg=(x,y)=>[-22,-10,2,14,26].map((a,i)=>ln(`M${x-14} ${y+6}q${14+i*3} ${a/2} ${34} ${a}`,S.look===1?G2:INK,S.look===1?6:7)).join('')+(S.look===2?[-22,-10,2,14,26].map((a,i)=>ln(`M${x-14} ${y+6}q${14+i*3} ${a/2} ${34} ${a}`,'#5e8a4a',3.6)).join(''):'');
+const lute=()=>S.look===2?`<g transform="translate(268 332) rotate(58) scale(.5)">${mp('M-8 -58H8L6 -150H-6Z','#6b4226',4)}${mp('M0 -64C40 -56 60 -4 52 32C44 66 -44 66 -52 32C-60 -4 -40 -56 0 -64Z','#cf9650',5)}${me(0,-10,17,17,'#3a2214',4)}${mp('M-22 34H22M-4 36V-146M4 36V-146','none',3,'#3a2214')}</g>`:`<g transform="translate(262 318) rotate(58) scale(.5)">${ln('M0 -40V-160',B,13)}${pa('M-34 -36C-52 -56 52 -56 34 -36C24 -20 58 4 48 36C36 68 -36 68 -48 36C-58 4 -24 -20 -34 -36Z',A,`stroke="${PAP}" stroke-width="7" paint-order="stroke"`)}${el(0,0,14,14,B)}${ln('M-18 34H18',PAP,6)}</g>`;
+function playArt(P,fine){
+ const L=S.look,a=ACT[P.a],b=P.s.bg??0,M=L===2,s={...P.s};if(a.eye!==undefined)s.eye=a.eye;
+ const q=M?{g:442,cx:445,cy:182,mx:445,my:276,bx:571,by:250}:{g:430,cx:454,cy:240,mx:454,my:324,bx:560,by:236};
+ const o=pose(a.k,q);if(a.k==='nap'){o.z=1;o.t=64}if(a.k==='chase')o.sc=1;if(a.k==='ride')o.ride=1;if(a.k==='music')o.mid=lute();
+ const shp=M?`<g transform="translate(340 86) scale(.7)">${el(330,506,190,14,INK,'opacity=".28"')}${med(s)}</g>`:`<g transform="translate(340 134) scale(.95)">${el(214,307,120,9,'#143f5e','opacity=".5"')}${riso(s)}</g>`;
+ const mv={dance:'translate(0 -16) rotate(-9 570 420)',chase:'translate(-6 -8) rotate(-5 570 430)'}[a.k];
+ const c1=M?'#b5341f':A,c2=M?'#d9a32c':Y,c3=M?'#234a8c':PK,st=M?`stroke="${INK}" stroke-width="2"`:'',per=M?folk(P.w,o):stick(P.w,o);
+ const back={paint:()=>{const x=168,y=q.g;return(M?mp:(d,f,w,c)=>ln(d,c||B,w))(`M${x-34} ${y}L${x} ${y-190}L${x+34} ${y}M${x} ${y-190}V${y-20}`,'none',9,M?INK:B)+(M?ln(`M${x-34} ${y}L${x} ${y-190}L${x+34} ${y}`,'#a8794a',4.5):'')+`<rect x="${x-52}" y="${y-184}" width="104" height="96" fill="${M?'#f6ecd2':PAP}" stroke="${M?INK:B}" stroke-width="5"/><svg x="${x-46}" y="${y-178}" width="92" height="84" viewBox="${M?'40 40 500 480':'20 10 350 310'}">${M?med(s):riso(s)}</svg>`}}[a.k]?.()||'';
+ const front={feed:()=>tuftg(o.a[0]+8,o.a[1]-4),music:()=>note(336,190,c1)+note(376,150,c2)+note(318,130,c3),dance:()=>note(336,170,c1)+note(396,96,c2)+note(150,120,c3)+[[120,190],[210,110],[300,90],[470,90],[620,120],[680,190]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="11" height="11" fill="${[c1,c2,c3][i%3]}" ${st} transform="rotate(${i*31} ${x} ${y})"/>`).join(''),
+  ball:()=>{const x=346,y=M?128:140;return(M?me(x,y,29,29,'#cf9650',3)+mp(`M${x-28} ${y}Q${x} ${y+15} ${x+28} ${y}M${x} ${y-29}Q${x+14} ${y} ${x} ${y+29}`,'none',2.4):el(x,y,33,33,PAP)+el(x,y,29,29,A)+pa(`M${x-29} ${y}A29 29 0 0 1 ${x} ${y-29}V${y}ZM${x+29} ${y}A29 29 0 0 1 ${x} ${y+29}V${y}Z`,Y))+ln(`M${x-52} ${y+20}q-8 12 -8 24M${x+50} ${y+18}q10 12 12 26`,M?INK:B,4)},
+  nap:()=>[[372,300,22],[398,262,30],[430,216,40]].map(([x,y,z])=>`<text x="${x-60}" y="${y}" font-size="${z*1.3}" fill="${M?INK:PAP}" ${M?'':`stroke="${B}" stroke-width="5" paint-order="stroke"`} style="font-family:var(--ft)">Z</text>`).join(''),
+  chase:()=>ln('M372 236h-46M360 292h-58M380 346h-40',M?INK:B,5)+[[330,436,15],[356,428,20],[640,436,17],[668,430,13]].map(([x,y,r])=>el(x,y,r,r*.7,M?'#f6ecd2':PAP,st)).join('')+[[o.d[0]+34,o.d[1]-22],[o.d[0]+44,o.d[1]-4]].map(([x,y])=>pa(`M${x} ${y}q14 -6 18 2q-4 8 -18 -2Z`,M?'#7f9fc0':'#7fb3cc',st)).join(''),
+  gift:()=>{const[x,y]=o.a;return ln(`M${x} ${y+12}L${x+8} ${y-26}`,M?INK:G2,M?6:5)+(M?ln(`M${x} ${y+12}L${x+8} ${y-26}`,GN,3)+rose(x+10,y-36,15,V):tone(flower(x+10,y-36,13,A),RPAL))+[[356,150,10],[392,112,14],[334,104,8]].map(([X,Y0,z])=>`<g ${st}>${heart(X,Y0,z,c1)}</g>`).join('')},
+  pet:()=>[[388,132,9],[352,112,12]].map(([X,Y0,z])=>`<g ${st}>${heart(X,Y0,z,c1)}</g>`).join('')+ln(`M${q.cx-6} ${q.cy-34}q10 -8 20 0M${q.cx-12} ${q.cy-50}q16 -12 32 0`,M?INK:B,4),
+  paint:()=>{const[x,y]=o.a,[X,Y0]=o.b;return ln(`M${x+10} ${y+6}L${x-24} ${y-12}`,M?INK:B,6)+el(x-27,y-13,5,4,c1)+(M?me(X+8,Y0+4,24,15,'#a8794a',2.6):el(X+8,Y0+4,24,15,M2))+[[-6,0,c1],[4,-5,c2],[15,0,c3],[8,8,M?GN:G2]].map(([p,r,c])=>el(X+8+p-4,Y0+4+r,4,3.2,c)).join('')},
+  ride:()=>ln(`M${q.cx+22} ${q.cy+(M?66:46)}Q${q.bx-60} ${q.by+10} ${o.a[0]} ${o.a[1]}`,M?INK:B,5)}[a.k]?.()||'';
+ return`<svg viewBox="96 0 640 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(P.cap)}"><g ${M&&fine?'filter="url(#hand)"':''}>${M?medScene(b):risoScene(b)}${back}${a.k==='chase'||a.k==='nap'||a.k==='ride'?'':el((o.f[0]+o.g[0])/2+4,q.g+4,52,7,M?INK:'#143f5e','opacity=".28"')}${mv?`<g transform="${mv}">${shp}</g>`:shp}${per}${front}</g></svg>`}
+let PL=null,shotName='';
+const other=(n,x)=>{let r;do r=rnd(n);while(n>1&&r===x);return r};
+function showPlay(){const w=FR[S.look][PL.w],a=ACT[PL.a];PL.cap=a.t(w,PL.n)+' '+a.r;$('pscene').innerHTML=playArt(PL,true);$('pcap').textContent=a.t(w,PL.n);$('preact').textContent=a.r}
+function openPlay(i){const f=i>=0?S.flock[i]:{n:S.name.trim()||'지금 만든 양',p:S.p};PL={i,n:f.n,s:f.p,a:other(ACT.length,PL?.a),w:other(FR[S.look].length,PL?.w)};showPlay();$('pany').hidden=S.flock.length<2;if(!$('play').open)$('play').showModal();$('play').scrollTop=0}
+$('playall').onclick=()=>{if(!busy)openPlay(S.flock.length?rnd(S.flock.length):-1)};
+$('pact').onclick=()=>{PL.a=other(ACT.length,PL.a);showPlay()};$('pwho').onclick=()=>{PL.w=other(FR[S.look].length,PL.w);showPlay()};$('pany').onclick=()=>openPlay(other(S.flock.length,PL.i));$('pclose').onclick=()=>$('play').close();
+async function playCard(){
+ const M=S.look===2,W=1080,H=1010,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ft=M?'"Song Myung",serif':'"Do Hyeon",sans-serif',ink=M?'#2e1a10':'#17415f',a=[70,96,940,676];
+ await document.fonts.load(`50px ${ft}`,PL.cap+$('hello').textContent).catch(()=>{});
+ x.fillStyle=M?'#ecd9b2':'#ffc53a';x.fillRect(0,0,W,H);
+ const defs=new XMLSerializer().serializeToString(document.querySelector('body>svg defs'));
+ x.drawImage(await img(playArt(PL,true).replace('<svg ',`<svg ${XS} width="${a[2]}" height="${a[3]}" `).replace('>','>'+defs).replace(/var\(--ft\)/g,'serif')),...a);
+ const p=new Image();p.src=/url\((.*)\)/.exec(grain[S.look])[1];await p.decode();x.fillStyle=x.createPattern(p,'repeat');x.fillRect(...(M?[0,0,W,H]:a));
+ (M?[[3,INK],[7,'#234a8c'],[3,INK],[13,'#d9a32c'],[3,INK]]:[[4,B],[8,PAP],[4,B],[9,A],[4,B]]).reduce((o,[w,k])=>{x.strokeStyle=k;x.lineWidth=w;x.strokeRect(a[0]-o-w/2+30,a[1]-o-w/2+30,a[2]+2*o+w-60,a[3]+2*o+w-60);return o+w},1);
+ const v=await img(M?vineSvg:strip1);for(const y of[14,H-78])for(let i=0;i<3;i++)x.drawImage(v,i*360,y,360,67);
+ const T=(s,y,z,col)=>{x.fillStyle=col;x.textAlign='center';do x.font=`${z}px ${ft}`;while(x.measureText(s).width>960&&--z>16);x.fillText(s,W/2,y)};
+ T(ACT[PL.a].t(FR[S.look][PL.w],PL.n),842,50,ink);T(ACT[PL.a].r,894,34,M?'#a3261a':'#b32c1b');
+ return new Promise(ok=>c.toBlob(ok,'image/png'))}
+$('pshot').onclick=async()=>{const b=$('pshot');b.disabled=true;try{const m=await playCard();$('play').close();presentShot(m,`${PL.n.replace(/[^\p{L}\p{N} _-]/gu,'')||'양'}`.replace(/.+/,x=>jo(x,'과','와'))+` 놀기.png`,true)}catch(e){console.error(e);$('preact').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요.'}b.disabled=false};
 
 function start(d){
  try{const o=d?.p?d:JSON.parse(localStorage.getItem(KEY));if(o?.p){S={...S,...o,v:2};if(!(o.v>=2))[S.p,...S.flock.map(f=>f.p)].forEach(p=>{if(p.hat===9)p.hat=0})}}catch{} // v2 이전의 9번은 뺀 모자
