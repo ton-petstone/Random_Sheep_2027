@@ -41,6 +41,7 @@ svg{display:block}
 #pick1 em{background:#cf3320;color:#fbf1dd;border-color:#143f5e;box-shadow:0 0 0 3px #fbf1dd,0 0 0 5px #143f5e}
 #vs{position:absolute;left:50%;top:56%;translate:-50% -50%;width:74px;height:74px;border-radius:50%;background:#fdf6e6;border:4px solid #2e1a10;display:grid;place-items:center;font:28px "UnifrakturCook","Song Myung",serif;color:#a3261a;pointer-events:none}
 @media(max-width:700px){#start{grid-template:auto minmax(300px,1fr) minmax(300px,1fr)/minmax(0,1fr)}#start header{padding:10px}#start header p{margin:0}#start header a{position:static;translate:none;margin-top:6px;min-height:40px;font-size:16px}#start{overflow:auto}#start>button.pk{padding:46px 0;gap:8px}.pk i{height:44px;background-size:242px 44px}.pk>svg{height:46%}.pk .ti svg{width:44px}#start b{font-size:22px}#start .ti span{font-size:14px}#start .ti br{display:none}#vs{top:calc(50% + 34px);left:auto;right:14px;translate:0 -50%;width:58px;height:58px;font-size:22px}#start em{padding:7px 16px;font-size:16px}}
+@media(max-width:360px),(max-width:700px) and (max-height:680px){#vs{display:none}}
 #shot{border:var(--bw) solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--ink);padding:18px;width:min(460px,calc(100vw - 24px));max-height:94vh}
 #shot::backdrop{background:#1b100acc}#shot h2{margin:0 0 10px;font-size:26px;line-height:1.1}#shot img{display:block;margin:0 auto 12px;max-width:100%;max-height:52vh;border:var(--bw) solid var(--line)}#shot p{margin:10px 0 0;min-height:24px}
 </style>
@@ -73,6 +74,8 @@ body[data-look="2"] :is(#ctl,#farm){background-image:var(--grain)}
 <section id="stage" aria-label="지금 만드는 양"><div id="scene"></div><h1>랜덤 양 만들기</h1><button id="hi" title="누르면 다른 인사가 나와요"><small>2027년 정미년, 붉은 양의 해</small><span id="hello" aria-live="polite">새해 복 많이 받으세요!</span></button></section>
 <section id="ctl">
 <style>
+/* 휴대폰에서는 제목이 양을 가려서 숨김 (화면 낭독기는 읽음) */
+@media(max-width:899px){#stage h1{position:absolute!important;width:1px;height:1px;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 #slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .slot{position:relative}
 .slot>button:first-child{width:100%;height:64px;padding:6px 4px;text-align:left;padding-left:10px;line-height:1.25}
@@ -80,6 +83,7 @@ body[data-look="2"] :is(#ctl,#farm){background-image:var(--grain)}
 .slot small{display:block;font:13px var(--fb)}
 .slot b{font-weight:400;font-size:16px;white-space:nowrap}
 .slot .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.lock:disabled{pointer-events:none}
 .lock{position:absolute;right:0;top:0;width:44px;min-height:34px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}
 .lock svg{width:16px;height:16px;opacity:.4}.lock[aria-pressed=true] svg{opacity:1;color:var(--red)}
 @media(max-width:480px){.lock{width:28px}.lock svg{width:13px;height:13px}.slot>button:first-child{padding-left:7px}.slot b{font-size:15px}}
@@ -93,6 +97,7 @@ body[data-look="2"] :is(#ctl,#farm){background-image:var(--grain)}
 #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}#tabs button{padding:6px 2px;white-space:nowrap}
 #tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 @media(max-width:899px){#stage{height:var(--sh);--sh:clamp(226px,35svh,340px)}#stage h1{font-size:20px;padding:6px 10px 5px;left:28px!important;top:28px!important}#hi{padding:5px 12px 6px}#hi small{font-size:13px}#hi span{font-size:18px}#ctl{gap:12px;padding:12px 14px}#box{padding:10px}#msg{position:sticky;top:clamp(226px,35svh,340px);z-index:4;background:var(--card);width:calc(100% + 20px);padding:7px 10px;border-bottom:2px solid var(--line)}main #mach{min-height:0;padding:4px 0}#scene>svg{height:calc(100% - 12px)}}
+@media(max-width:899px) and (min-width:560px) and (max-height:480px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}#stage{height:100svh;border-bottom:0}#msg{top:0}.wheel{width:min(250px,100%)}}
 #msg{font-size:21px;word-break:keep-all;margin:0;text-align:center;min-height:32px}
 #mach{width:100%;min-height:310px;display:grid;place-items:center;overflow:hidden}
 .wheel{position:relative;width:min(320px,100%);aspect-ratio:1}.wheel::after{content:"";position:absolute;inset:7%;border-radius:50%;background:var(--grain);pointer-events:none}
@@ -495,7 +500,7 @@ $('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
  if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}
  S.cur=+b.dataset.i;keep();slots();mach();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});toBox()};
 // 좁은 화면에서 부위를 누르면 뽑는 곳이 그림 바로 아래에 오게 함
-function toBox(){if(innerWidth<900)scrollTo({top:$('box').getBoundingClientRect().top+scrollY-$('stage').offsetHeight-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function toBox(){const side=$('stage').offsetWidth<innerWidth*.8;if(innerWidth<900)scrollTo({top:$('box').getBoundingClientRect().top+scrollY-(side?0:$('stage').offsetHeight)-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 [0,2,3].forEach(i=>$('t'+i).onclick=()=>{S.mode=i;keep();slots();mach()});
 $('all').onclick=()=>{clearTimeout(timer);
  const free=PARTS.filter(p=>!S.lock[p.k]);if(!free.length){$('msg').textContent='모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요';return}
@@ -569,14 +574,25 @@ async function makeCard(){
   y+=138;['wool','eye','bg'].forEach((k,i)=>{const g=16,bw=(w-2*g)/3,X=L+i*(bw+g);box(X,y,bw,92,C.box);T(LUCK[k].n,X+18,y+34,22,fb,C.ink);T(String(lval(k)),X+18,y+75,34,ft,C.ink,'left',bw-36)});
   y+=142;['shape','prop','face','horn','hat'].forEach((k,i)=>{const[n,s]=LUCK[k].v[S.p[k]],Y=y+i*48;T(LUCK[k].n,L,Y,31,ft,C.ink);T('★'.repeat(n),L+104,Y,27,'"Noto Sans KR",sans-serif',C.red);T(s,L+256,Y,27,fb,C.ink,'left',w-256)})}
  return new Promise(ok=>c.toBlob(ok,'image/png'))}
+// 휴대폰은 브라우저마다 내려받기가 막혀 있어서 길을 나눔: 아이폰은 공유 창의 '이미지 저장', 앱 안 브라우저는 길게 누르기
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.maxTouchPoints>1&&/Mac/.test(UA)),MOB=IOS||/Android/i.test(UA),INAPP=/KAKAOTALK|NAVER|Instagram|FBA[NV]|Line\/|; wv\)/i.test(UA);
+const showImg=m=>{const e=$('simg'),o=e.src;if(MOB){const f=new FileReader();f.onload=()=>e.src=f.result;f.readAsDataURL(m)}else e.src=URL.createObjectURL(m);if(o.startsWith('blob:'))URL.revokeObjectURL(o)};
+async function saveShot(m,name,tell){
+ if(dl){try{await dl.save({filename:name,data:m});tell('이미지를 저장했어요.')}catch{tell(MOB?'저장하지 못했다면 그림을 길게 눌러 저장하세요.':'저장하지 않았어요.')}return}
+ if(IOS){const f=new File([m],name,{type:'image/png'});let can=false;try{can=!!navigator.canShare?.({files:[f]})}catch{}
+  if(can)try{await navigator.share({files:[f]});tell('');return}catch(e){if(e.name==='AbortError'){tell('');return}}
+  tell('그림을 길게 눌러 저장하세요.');return}
+ if(INAPP){tell('이 앱 안에서는 버튼으로 저장이 안 돼요. 그림을 길게 눌러 저장하거나 크롬에서 열어 주세요.');return}
+ const a=document.createElement('a'),u=URL.createObjectURL(m);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+ tell(MOB?'이미지를 저장했어요. 안 보이면 그림을 길게 눌러 저장하세요.':'이미지를 저장했어요.')}
 const say=t=>$('smsg').textContent=t,fname=()=>shotName||`${(S.name.trim()||'랜덤 양').replace(/[^\p{L}\p{N} _-]/gu,'')||'랜덤 양'} ${LOOKS[S.look]}.png`;
-function presentShot(m,name,play){shot=m;shotName=name;const o=$('simg').src;$('simg').src=URL.createObjectURL(m);if(o.startsWith('blob:'))URL.revokeObjectURL(o);
+function presentShot(m,name,play){shot=m;shotName=name;showImg(m);
  let can=false;try{can=!inClaude&&!!navigator.canShare?.({files:[new File([m],fname(),{type:'image/png'})]})}catch{}
  $('sshare').hidden=!can;$('slink').hidden=play||inClaude||!/^https?:/.test(location.protocol);$('scopy').hidden=!(window.ClipboardItem&&navigator.clipboard?.write);$('sdown').hidden=inClaude&&!dl;
- say(inClaude&&!dl?'그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.':'');$('shot').showModal()}
-async function openShot(e){const b=e.currentTarget;if(busy)return;b.disabled=true;try{presentShot(await makeCard(),'')}catch(err){console.error(err);$('msg').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요'}b.disabled=false}
+ say(inClaude&&!dl?'그림을 길게 누르거나 오른쪽 클릭해서 저장하세요.':MOB?'그림을 길게 눌러도 저장할 수 있어요.':'');$('shot').showModal()}
+async function openShot(e){const b=e.currentTarget;if(busy)return;b.disabled=true;try{presentShot(await makeCard(),'')}catch(err){console.error(err);$('msg').textContent='이미지를 만들지 못했어요. 다시 눌러 주세요';b.textContent='다시 눌러 주세요';setTimeout(()=>b.textContent='이미지 저장/복사',2500)}b.disabled=false}
 $('shoot').onclick=$('shoot2').onclick=openShot;$('sclose').onclick=()=>$('shot').close();
-$('sdown').onclick=async()=>{try{if(dl)await dl.save({filename:fname(),data:shot});else{const a=document.createElement('a');a.href=$('simg').src;a.download=fname();document.body.append(a);a.click();a.remove()}say('이미지를 저장했어요.')}catch{say('저장하지 않았어요.')}};
+$('sdown').onclick=()=>saveShot(shot,fname(),say);
 $('sshare').onclick=async()=>{try{await navigator.share({files:[new File([shot],fname(),{type:'image/png'})],title:'랜덤 양 만들기',text:`${shotName?PL.cap:$('hello').textContent} ${shotName?location.href.split('#')[0]:toLink()}`});say('공유했어요.')}catch(e){if(e.name!=='AbortError')say('공유하지 못했어요. 이미지를 저장해서 보내 주세요.')}};
 $('scopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);say('이미지를 복사했어요. 메신저에 붙여 넣으세요.')}catch{say('복사하지 못했어요. 이미지 저장을 써 주세요.')}};
 $('slink').onclick=async()=>{try{await navigator.clipboard.writeText(toLink());say('링크를 복사했어요. 열면 이 양이 그대로 보여요.')}catch{say('링크를 복사하지 못했어요.')}};
@@ -680,6 +696,7 @@ $('pshot').onclick=async()=>{const b=$('pshot');b.disabled=true;try{const m=awai
 
 function start(d){
  try{const o=d?.p?d:JSON.parse(localStorage.getItem(KEY));if(o?.p){S={...S,...o,v:2};if(!(o.v>=2))[S.p,...S.flock.map(f=>f.p)].forEach(p=>{if(p.hat===9)p.hat=0})}}catch{} // v2 이전의 9번은 뺀 모자
+ S.p=S.p&&typeof S.p==='object'?S.p:{};S.lock=S.lock&&typeof S.lock==='object'?S.lock:{};S.flock=Array.isArray(S.flock)?S.flock.filter(f=>f&&f.p):[];S.name=String(S.name??'');if(!(S.cur>=0&&S.cur<9))S.cur=0;[S.p,...S.flock.map(f=>f.p)].forEach(p=>PARTS.forEach(q=>{if(p[q.k]!==undefined&&!q.o[p[q.k]])delete p[q.k]}));
  const linked=!d?.p&&fromLink();[S.p,...S.flock.map(f=>f.p)].forEach(p=>{if(p.eye!==undefined&&!p.num)p.num=lotto()});
  $('name').value=S.name;if(S.p.say===undefined){const e=elig(PARTS[8]);$('hello').textContent=SAY[e[rnd(e.length)]]}if(!LOOKS[S.look])S.look=1;setLook();draw();slots();mach();flock();buildStart();showStart(!linked&&!(d?.p&&!d.intro));if(linked){keep();$('msg').textContent='친구가 보낸 양이에요! 아래에서 운세도 볼 수 있어요'}}
 const h=window.claude?.hot;h?.snapshot?.(()=>({...S,intro}));
