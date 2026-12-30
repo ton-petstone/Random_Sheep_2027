@@ -9,7 +9,6 @@
 :root{color-scheme:light}
 body{--bg:#ffc53a;--on:#17415f;--ink:#17415f;--card:#fbf1dd;--line:#1f5f8a;--red:#cf3320;--band:#1f5f8a;--bon:#fbf1dd;--bsub:#ffc53a;--lucky:#f9b9aa;--fence:#fbf1dd;--fon:#17415f;--back1:#f0503c;--back2:#fbf1dd;--stick:#fbf1dd;--ft:var(--f1);--fb:var(--b1);--rad:4px;--bw:2.5px}
 body[data-look="2"]{--bg:#ecd9b2;--on:#2e1a10;--ink:#2e1a10;--card:#f9f0da;--line:#a87a2a;--red:#a3261a;--band:#1f3f7a;--bon:#f9f0da;--bsub:#f0cf6a;--lucky:#efd48a;--fence:#e2caa0;--fon:#2e1a10;--back1:#234a8c;--back2:#1b3a70;--stick:#e7cf98;--ft:var(--f2);--fb:var(--b2);--rad:5px;--bw:2px}
-html{touch-action:manipulation}button:disabled{pointer-events:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 var(--fb);overflow-x:clip}
 h1,h2,button,.t{font-family:var(--ft);font-weight:400}input{font-family:var(--fb)}
@@ -92,7 +91,6 @@ body[data-look="2"] :is(#ctl,#farm){background-image:var(--grain)}
 .slot small{display:block;font:13px var(--fb)}
 .slot b{font-weight:400;font-size:16px;white-space:nowrap}
 .slot .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-.lock:disabled{pointer-events:none}
 .lock{position:absolute;right:0;top:0;width:44px;min-height:34px;height:34px;padding:0;border:0;background:none;display:grid;place-items:center}
 .lock svg{width:16px;height:16px;opacity:.4}.lock[aria-pressed=true] svg{opacity:1;color:var(--red)}
 @media(max-width:480px){.lock{width:28px}.lock svg{width:13px;height:13px}.slot>button:first-child{padding-left:7px}.slot b{font-size:15px}}
@@ -116,7 +114,7 @@ body[data-look="2"] :is(#ctl,#farm){background-image:var(--grain)}
 .wheel button{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;padding:0;border-width:0;z-index:1;background:none;color:#143f5e;font-size:20px}
 .deck{display:grid;grid-template-columns:repeat(4,minmax(0,78px));gap:10px;justify-content:center;width:100%}
 .deck button{height:124px;padding:4px;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);background:repeating-conic-gradient(var(--back1) 0 25%,var(--back2) 0 50%) 0 0/16px 16px;transition:transform .3s;color:var(--ink);font-size:15px;line-height:1.1}
-.deck button:hover:enabled{transform:translateY(-5px)}.deck button:disabled{opacity:1}
+@media(hover:hover){.deck button:hover:enabled{transform:translateY(-5px)}}.deck button:disabled{opacity:1}
 .deck .up{background:var(--card);animation:flip .45s}.deck .up svg{width:100%}
 .deck .man{background:var(--card)}.deck .man svg{width:100%;height:76px;border-radius:var(--rad)}.deck .man[aria-pressed=true]{box-shadow:0 0 0 4px var(--red)}
 .says{width:100%;height:310px;overflow-y:auto;display:grid;gap:6px;padding:4px}.says button{text-align:left;word-break:keep-all}.says [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
@@ -126,10 +124,10 @@ body[data-look="2"] .deck{padding:8px 5px}body[data-look="2"] .deck button{heigh
 </style>
 <div id="box">
 <div id="tabs"><button id="t0">룰렛</button><button id="t2">카드</button><button id="t3">직접 선택</button></div>
-<p id="msg" class="t" aria-live="polite"></p>
+<div id="step"><button id="prev" aria-label="이전 항목" title="이전 항목">‹</button><p id="msg" class="t" aria-live="polite"></p><button id="nextp" aria-label="다음 항목" title="다음 항목">›</button></div>
 <div id="mach"></div>
 </div>
-<div class="row"><button id="all" class="go">한 번에 다 뽑기</button><button id="see">운세 보기</button><button id="shoot">이미지 저장/복사</button><button id="undo">되돌리기</button><button id="reset">비우기</button></div>
+<div class="row" id="acts"><button id="all" class="go">한 번에 다 뽑기</button><button id="see">운세 보기</button><button id="shoot">이미지 저장/복사</button><button id="undo">되돌리기</button><button id="reset">비우기</button></div>
 <div class="row"><input id="name" maxlength="12" aria-label="양 이름" placeholder="양 이름" style="flex:1 1 130px"><button id="rname">이름 뽑기</button><button id="save">목장에 보내기</button></div>
 </section>
 </main>
@@ -170,6 +168,11 @@ body[data-look="1"]{--strip:var(--vine1)}body[data-look="2"]{--strip:var(--vine)
 <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f3d677"/><stop offset=".45" stop-color="#d9a32c"/><stop offset=".6" stop-color="#f0cf6a"/><stop offset="1" stop-color="#b57f1c"/></linearGradient>
 <linearGradient id="mrain" x2="1" y2=".3"><stop stop-color="#cf6a58"/><stop offset=".28" stop-color="#e3b85a"/><stop offset=".52" stop-color="#8fb078"/><stop offset=".76" stop-color="#7f9fc0"/><stop offset="1" stop-color="#a582a8"/></linearGradient>
 <filter id="hand" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter><symbol id="cback" viewBox="0 0 80 126"><rect x="1" y="1" width="78" height="124" fill="#f9f0da" stroke="#2e1a10" stroke-width="1.6"/><rect x="5" y="5" width="70" height="116" fill="#d9a32c" stroke="#2e1a10" stroke-width="1"/><rect x="8" y="8" width="64" height="110" fill="#234a8c" stroke="#2e1a10" stroke-width="1"/><path d="M8 24L24 8M8 40L40 8M8 56L56 8M8 72L72 8M8 88L72 24M8 104L72 40M10 118L72 56M26 118L72 72M42 118L72 88M58 118L72 104M72 24L56 8M72 40L40 8M72 56L24 8M72 72L8 8M72 88L8 24M72 104L8 40M70 118L8 56M54 118L8 72M38 118L8 88M22 118L8 104" stroke="#d9a32c" stroke-width=".9"/><path d="M40 27L68 63L40 99L12 63Z" fill="#a3261a" stroke="#2e1a10" stroke-width="1.2"/><path d="M40 32L64 63L40 94L16 63Z" fill="none" stroke="#d9a32c" stroke-width="1.6"/><g fill="#f0cf6a" stroke="#2e1a10" stroke-width=".8"><path d="M40 41l3 10l8 -6l-3 9l10 1l-8 6l8 7l-10 0l3 9l-8 -5l-3 10l-3 -10l-8 5l3 -9l-10 0l8 -7l-8 -6l10 -1l-3 -9l8 6Z"/><circle cx="40" cy="62" r="10"/></g><path d="M35 60q2 -2 4 0M41 60q2 -2 4 0M40 61l-1 4h2M36 67q4 3 8 0" fill="none" stroke="#2e1a10" stroke-width="1"/><g fill="#f9f0da" stroke="#2e1a10" stroke-width=".8"><circle cx="16" cy="16" r="4.500"/><circle cx="64" cy="16" r="4.500"/><circle cx="16" cy="110" r="4.500"/><circle cx="64" cy="110" r="4.500"/></g><g fill="#a3261a"><circle cx="16" cy="16" r="2"/><circle cx="64" cy="16" r="2"/><circle cx="16" cy="110" r="2"/><circle cx="64" cy="110" r="2"/></g></symbol></defs></svg>
+<style>
+#step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center;width:100%}#step button{padding:0;font:28px/1 sans-serif;min-height:44px;border-color:transparent;background:none}
+@media(max-width:899px){body{overflow-x:visible}#stage{position:relative}#box #msg{position:static;margin:0;width:auto;padding:0;border:0}.steam{animation:none}#box{order:-3}#acts{order:-2}#slots{order:-1}}
+@media(max-width:899px) and (min-width:560px) and (max-height:480px){#stage{position:sticky}}
+</style>
 <script>
 {
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n);
@@ -204,6 +207,8 @@ const DICT={"이미지를 만들지 못했어요. 다시 눌러 주세요":["Cou
 "이미지를 저장했어요. 안 보이면 그림을 길게 눌러 저장하세요.":["Image saved. If you can't find it, press and hold the picture to save it.","画像を保存しました。見つからないときは、画像を長押しして保存してください。","图片已保存。如果找不到，请长按图片保存。"],
 "그림을 길게 눌러도 저장할 수 있어요.":["You can also press and hold the picture to save it.","画像を長押ししても保存できます。","长按图片也可以保存。"],
 "다시 눌러 주세요":["Try again","もう一度押してください","请再点一次"],
+"이전 항목":["Previous","前の項目","上一项"],
+"다음 항목":["Next","次の項目","下一项"],
 "랜덤 양 만들기":["Random Sheep Maker","ランダムひつじメーカー","随机小羊工坊"],
 "그림체 고르기":["Choose an art style","絵柄を選ぶ","选择画风"],
 "어떤 그림으로 양을 만들까요?":["Which art style would you like?","どんな絵柄でひつじを作りますか？","想用哪种画风来做小羊？"],
@@ -802,18 +807,18 @@ $('copy').onclick=async()=>{const R=result(),L=k=>{const x=lval(k);return Array.
 
 let S={p:{},lock:{},cur:0,mode:0,name:'',flock:[],look:1,v:2},hist=[],busy=false,timer=0,order=[],list=[];
 const KEY='random-sheep-v1',keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-// 손가락으로 밀고 있거나 스크롤이 움직이는 중인지 (화면을 갈아 끼우면 스크롤이 끊기는 휴대폰이 있음)
-let fing=0,fingAt=0,movedAt=0;for(const k of['touchstart','touchend','touchcancel'])addEventListener(k,e=>{fing=e.touches.length;fingAt=Date.now()},{passive:true,capture:true});addEventListener('scroll',()=>movedAt=Date.now(),{passive:true});
-const moving=()=>(fing>0&&Date.now()-fingAt<4000)||Date.now()-movedAt<250;
+// 스크롤이 움직이는 동안에는 화면을 갈아 끼우지 않음
+let movedAt=0;addEventListener('scroll',()=>movedAt=Date.now(),{passive:true});
+const moving=()=>Date.now()-movedAt<250;
 const later=(f,ms)=>{const q=()=>{if(moving()){timer=setTimeout(q,150);return}f()};timer=setTimeout(q,ms)};
 const push=()=>{hist.push(JSON.stringify(S.p));if(hist.length>50)hist.shift()};
 const next=()=>{for(let i=1;i<=9;i++){const j=(S.cur+i)%9;if(S.p[PARTS[j].k]===undefined)return j}return-1};
 $('hi').onclick=()=>{if(busy)return;clearTimeout(timer);const p=PARTS[8],e=elig(p).filter(i=>i!==S.p.say);push();S.p.say=e[rnd(e.length)];keep();draw();slots();mach()};
 function draw(pop){if(S.p.say!==undefined)$('hello').textContent=SAY[S.p.say];$('scene').innerHTML=full(S.p,pop?'pop':'',!busy)}
 function slots(){
- $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot ${p.k}"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.k==='say'?SAY[v]:nm(p,v)}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${$t('{n} 고정',{n:p.n})}" title="${$t('고정하면 한 번에 뽑아도 안 바뀌어요')}" ${v===undefined||busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
+ $('slots').innerHTML=PARTS.map((p,i)=>{const v=S.p[p.k],l=!!S.lock[p.k];return`<div class="slot ${p.k}"><button data-i="${i}" class="${i===S.cur?'on':''}" aria-pressed="${i===S.cur}" ${busy?'disabled':''}><small>${p.n}</small><b>${v===undefined?'?':p.k==='say'?SAY[v]:nm(p,v)}</b></button><button class="lock" data-l="${p.k}" aria-pressed="${l}" aria-label="${$t('{n} 고정',{n:p.n})}" title="${$t('고정하면 한 번에 뽑아도 안 바뀌어요')}" ${v===undefined?'disabled hidden':busy?'disabled':''}><svg viewBox="0 0 16 16"><path d="${l?'M5 7V5a3 3 0 0 1 6 0v2':'M5 7V4a3 3 0 0 1 6-1'}" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="8" rx="2" fill="currentColor"/></svg></button></div>`}).join('');
  [0,2,3].forEach(i=>{$('t'+i).setAttribute('aria-pressed',S.mode===i);$('t'+i).disabled=busy});
- for(const b of['all','reset','save'])$(b).disabled=busy;$('undo').disabled=busy||!hist.length;$('see').disabled=busy||CORE.some(p=>S.p[p.k]===undefined);if(!busy)fortune()}
+ for(const b of['all','reset','save','prev','nextp'])$(b).disabled=busy;$('undo').disabled=busy||!hist.length;$('see').disabled=busy||CORE.some(p=>S.p[p.k]===undefined);if(!busy)fortune()}
 // 판화 룰렛: 색 면 + 망점 + 살짝 어긋난 인쇄
 const RC=[A,PAP,Y,B,PK],rcol=(i,n)=>i===n-1&&i%5===0?2:i%5;
 const pol=(d,r)=>[Math.sin(d*Math.PI/180)*r,-Math.cos(d*Math.PI/180)*r].map(v=>v.toFixed(2));
@@ -853,12 +858,13 @@ $('slots').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;
  if(b.dataset.l){S.lock[b.dataset.l]=!S.lock[b.dataset.l];keep();slots();$('slots').querySelector(`[data-l=${b.dataset.l}]`).focus();return}
  S.cur=+b.dataset.i;keep();slots();mach();$('slots').querySelector(`[data-i="${S.cur}"]`).focus({preventScroll:true});toBox()};
 // 좁은 화면에서 부위를 누르면 뽑는 곳이 그림 바로 아래에 오게 함
-function toBox(){const side=$('stage').offsetWidth<innerWidth*.8;if(innerWidth<900)scrollTo({top:$('box').getBoundingClientRect().top+scrollY-(side?0:$('stage').offsetHeight)-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function toBox(){const side=innerWidth>=900||matchMedia('(min-width:560px) and (max-height:480px)').matches;if(innerWidth<900)scrollTo({top:side?$('box').getBoundingClientRect().top+scrollY-6:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 [0,2,3].forEach(i=>$('t'+i).onclick=()=>{S.mode=i;keep();slots();mach()});
-$('all').onclick=()=>{clearTimeout(timer);
+$('all').onclick=()=>{clearTimeout(timer);toBox();
  const free=PARTS.filter(p=>!S.lock[p.k]);if(!free.length){$('msg').textContent=$t('모두 고정돼 있어요. 자물쇠를 하나 풀어 주세요');return}
  push();busy=true;let t=0;const go=()=>{free.forEach(p=>{const e=elig(p);S.p[p.k]=e[rnd(e.length)];if(p.k==='eye')S.p.num=lotto()});draw();if(!t||!moving())slots();
   if(t++<9)setTimeout(go,60+t*14);else{busy=false;draw(1);if(!S.name)S.name=$('name').value=NAMES[rnd(NAMES.length)];keep();slots();mach();$('msg').textContent=$t('양 완성! 운세 보기를 눌러 보세요')}};go()};
+for(const[k,d]of[['prev',8],['nextp',1]])$(k).onclick=()=>{if(busy)return;clearTimeout(timer);S.cur=(S.cur+d)%9;keep();slots();mach()};
 $('undo').onclick=()=>{if(!hist.length)return;S.p=JSON.parse(hist.pop());keep();draw(1);slots();mach()};
 $('reset').onclick=()=>{push();S.p={};S.lock={};S.cur=0;S.name=$('name').value='';keep();draw(1);slots();mach()};
 $('name').oninput=e=>{S.name=e.target.value;keep();fortune()};
@@ -934,7 +940,7 @@ const showImg=m=>{const e=$('simg'),o=e.src;if(MOB){const f=new FileReader();f.o
 async function saveShot(m,name,tell){
  if(dl){try{await dl.save({filename:name,data:m});tell($t('이미지를 저장했어요.'))}catch{tell(MOB?$t('저장하지 못했다면 그림을 길게 눌러 저장하세요.'):$t('저장하지 않았어요.'))}return}
  if(IOS){const f=new File([m],name,{type:'image/png'});let can=false;try{can=!!navigator.canShare?.({files:[f]})}catch{}
-  if(can)try{await navigator.share({files:[f]});tell('');return}catch(e){if(e.name==='AbortError'){tell('');return}}
+  if(can)try{await navigator.share({files:[f]});tell('');$('shot').close();return}catch(e){if(e.name==='AbortError'){tell('');return}}
   tell($t('그림을 길게 눌러 저장하세요.'));return}
  if(INAPP){tell($t('이 앱 안에서는 버튼으로 저장이 안 돼요. 그림을 길게 눌러 저장하거나 크롬에서 열어 주세요.'));return}
  const a=document.createElement('a'),u=URL.createObjectURL(m);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
