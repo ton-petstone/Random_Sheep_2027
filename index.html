@@ -27,7 +27,12 @@ html:lang(en) :is(h1,h2,p,button,span,b,small){word-break:normal!important}html:
 .slot{display:grid}.slot>button:first-child{height:auto!important;min-height:64px}html:not(:lang(ko)) .slot small{font-size:12px;line-height:1.2;padding-right:14px}html:not(:lang(ko)) .slot.say small{padding:0}.says{grid-auto-rows:max-content}.pen .t{min-width:0}
 @media(max-width:899px){#stage h1{position:absolute!important;width:1px;height:1px;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}@media(max-width:340px){.slot b{white-space:normal;line-height:1.15}}html:not(:lang(ko)) .deck button{white-space:normal;font-size:13px;overflow-wrap:break-word}html:lang(en) #grade{font-size:clamp(40px,6vw,64px)}html:lang(ja) #stage h1{font-size:clamp(20px,3vw,32px)}html:lang(ja) :is(#pick2,#look2),html:lang(ja) body[data-look="2"]{font-weight:600}html:lang(zh) body[data-look="1"] :is(h1,h2,button,.t,.slot b),html:lang(zh) body[data-look="1"] a.btn,html:lang(zh) :is(#pick1,#pick1 b),html:lang(zh) body[data-look="1"] .wheel text{font-weight:800!important}
 #start .lg{position:absolute;left:16px;top:50%;translate:0 -50%}#start .lg select{border-color:#2e1a10;background:#fffdf6;color:#2e1a10}@media(max-width:700px){#start .lg{position:static;translate:none;margin:6px 6px 0 0;vertical-align:top}#start .lg select{min-height:40px}}
-</style></head><body>
+</style><style>/* 첫 화면의 게임 버튼 두 개 */
+#start header a[hidden]{display:none}
+@media(max-width:700px){#start header a.game{margin-left:6px}}
+@media(min-width:701px){body #start header{min-height:112px}body #start header a{width:250px;justify-content:center;text-align:center;line-height:1.2;font-size:15px;translate:0 calc(-100% - 3px)}body #start header a.game{translate:0 3px}}
+</style>
+</head><body>
 <style>
 #start{position:fixed;inset:0;z-index:50;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);background:#2e1a10;overflow:auto}
 [hidden]{display:none!important}
@@ -54,7 +59,7 @@ html:lang(en) :is(h1,h2,p,button,span,b,small){word-break:normal!important}html:
 #shot{border:var(--bw) solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--ink);padding:18px;width:min(460px,calc(100vw - 24px));max-height:94vh}
 #shot::backdrop{background:#1b100acc}#shot h2{margin:0 0 10px;font-size:26px;line-height:1.1}#shot img{display:block;margin:0 auto 12px;max-width:100%;max-height:52vh;border:var(--bw) solid var(--line)}#shot p{margin:10px 0 0;min-height:24px}
 </style>
-<div id="start" hidden role="dialog" aria-label="그림체 고르기"><header><h2>랜덤 양 만들기</h2><p>어떤 그림으로 양을 만들까요?</p><label class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c-6 6-6 13 0 19c6-6 6-13 0-19"/></svg><select class="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><a href="https://ton-petstone.github.io/Random_Tteokguk_2027/">랜덤 떡국 만들러 가기</a></header><button id="pick2" class="pk"></button><button id="pick1" class="pk"></button><div id="vs" aria-hidden="true">vs</div></div>
+<div id="start" hidden role="dialog" aria-label="그림체 고르기"><header><h2>랜덤 양 만들기</h2><p>어떤 그림으로 양을 만들까요?</p><label class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.500 12h19M12 2.500c-6 6-6 13 0 19c6-6 6-13 0-19"/></svg><select class="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><a href="https://ton-petstone.github.io/Random_Tteokguk_2027/">랜덤 떡국 만들러 가기</a><a class="game" hidden>양 연애 게임 하러 가기</a></header><button id="pick2" class="pk"></button><button id="pick1" class="pk"></button><div id="vs" aria-hidden="true">vs</div></div>
 <dialog id="shot"><h2>이미지 저장/복사</h2><img id="simg" alt="완성한 양 카드"><div class="row"><button id="sdown" class="go">이미지 저장</button><button id="sshare">공유하기</button><button id="scopy">이미지 복사</button><button id="slink">링크 복사</button><button id="sclose">닫기</button></div><p id="smsg" aria-live="polite"></p></dialog>
 <style>
 #play{border:var(--bw) solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--ink);padding:16px;width:min(760px,calc(100vw - 20px));max-height:96vh}#play::backdrop{background:#1b100acc}
